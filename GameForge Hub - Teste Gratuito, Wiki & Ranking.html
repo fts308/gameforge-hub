@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameForge Hub — Teste Gratuito, Wiki &amp; Ranking</title>
+  <style>
+    /* =====================================================================
+       VARIÁVEIS DE TEMA E ESTILOS GLOBAIS (RESPONSIVO MOBILE + DESKTOP)
+       ===================================================================== */
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #182235;
+      --border: #25334d;
+      --text: #f3f6fc;
+      --muted: #94a3b8;
+      --accent: #06b6d4;
+      --accent-purple: #8b5cf6;
+      --green: #22c55e;
+      --gold: #eab308;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 265px 1fr;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Barra Lateral */
+    aside {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-purple));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #050811;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: rgba(6, 182, 212, 0.14);
+      border-color: rgba(6, 182, 212, 0.45);
+      color: #ffffff;
+    }
+
+    .rp-card {
+      margin-top: auto;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .rp-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .rp-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 4px 0;
+    }
+
+    .rp-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Área Principal */
+    main {
+      padding: 24px 28px;
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .topbar h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .topbar p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Botões */
+    .btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-purple));
+      color: #060913;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover { opacity: 0.94; }
+    .btn:active { transform: scale(0.98); }
+
+    .btn.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    .btn.success {
+      background: var(--green);
+      color: #06140b;
+    }
+
+    .btn.small {
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* Grelhas */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .kpi {
+      font-size: 28px;
+      font-weight: 800;
+      margin: 6px 0;
+    }
+
+    .kpi.green { color: var(--green); }
+    .kpi.gold { color: var(--gold); }
+    .kpi.cyan { color: var(--accent); }
+
+    /* Etiquetas / Pills */
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.15);
+      color: #67e8f9;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    .pill.tier-s {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+    }
+
+    .pill.tier-a {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+    }
+
+    .pill.locked {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+    }
+
+    .pill.fixed {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+    }
+
+    .pill.open {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
+
+    /* Abas da Wiki */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #060913;
+    }
+
+    /* Barras de Estatísticas */
+    .stat-row {
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    .stat-head {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .bar {
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+    }
+
+    .info-box, .patch-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .patch-box {
+      margin-top: 12px;
+    }
+
+    /* Formulários */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    /* Tabela de Classificação */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Bloqueio de Dados Privilegiados */
+    .lock-banner {
+      border: 1px dashed var(--danger);
+      background: rgba(239, 68, 68, 0.08);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    /* Comentários em Bugs */
+    .comment-list {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .comment-item {
+      font-size: 12px;
+      background: var(--surface-2);
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: var(--text);
+    }
+
+    /* Mensagem de Feedback na Página (sem usar alert()) */
+    .feedback-banner {
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      color: #e0f2fe;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 840px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      main {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- =====================================================================
+         BARRA LATERAL DE NAVEGAÇÃO
+         ===================================================================== -->
+    <aside>
+      <div class="brand">
+        <div class="brand-badge">GF</div>
+        <div>
+          <h1>GameForge Hub</h1>
+          <p>Modo Teste Gratuito (€0,00)</p>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Navegação principal">
+        <button class="nav-btn active" data-view="overview" onclick="switchView('overview')">
+          <span>1. Painel Inicial</span>
+        </button>
+        <button class="nav-btn" data-view="wiki" onclick="switchView('wiki')">
+          <span>2. Wiki &amp; Arsenal</span>
+        </button>
+        <button class="nav-btn" data-view="bugs" onclick="switchView('bugs')">
+          <span>3. Comunidade &amp; Bugs</span>
+          <span class="pill" id="nav-bug-count">0</span>
+        </button>
+        <button class="nav-btn" data-view="leaderboard" onclick="switchView('leaderboard')">
+          <span>4. Tabela Classificação</span>
+        </button>
+        <button class="nav-btn" data-view="vault" onclick="switchView('vault')">
+          <span>5. Dados Privilegiados</span>
+          <span class="pill locked">FUTURO</span>
+        </button>
+        <button class="nav-btn" data-view="pass" onclick="switchView('pass')">
+          <span>6. Simular Passe (€1,50 / €3)</span>
+        </button>
+      </nav>
+
+      <div class="rp-card">
+        <div class="rp-label">Pontuação Atual (RP)</div>
+        <div class="rp-value" id="aside-rp">65 RP</div>
+        <div class="rp-sub" id="aside-rank">Posição: #4 • Sem levantamentos</div>
+        <button class="btn secondary small" style="margin-top:12px;width:100%;" onclick="resetState()">
+          Repor Dados de Teste
+        </button>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         CONTEÚDO PRINCIPAL
+         ===================================================================== -->
+    <main>
+      <!-- Aviso inline não bloqueante -->
+      <div id="feedback-box" class="feedback-banner hidden">
+        <span id="feedback-text"></span>
+        <button class="btn secondary small" onclick="hideFeedback()">Fechar</button>
+      </div>
+
+      <!-- 1) PAINEL INICIAL -->
+      <section id="view-overview">
+        <div class="topbar">
+          <div>
+            <h2>Painel Inicial — Custo Zero para Começar</h2>
+            <p>Teste gratuito (€0,00), sem pagamentos de dinheiro aos jogadores nem levantamentos MB WAY ou IBAN.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn" onclick="switchView('bugs')">Reportar Bug (+20 RP)</button>
+            <button class="btn secondary" onclick="switchView('pass')">Simular Passe (€1,50 / €3)</button>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Custo Atual</h3>
+            <div class="kpi green">€0,00</div>
+            <p>Utilização gratuita sem investimento inicial nem levantamentos em dinheiro.</p>
+          </div>
+          <div class="card">
+            <h3>Os Teus Pontos (RP)</h3>
+            <div class="kpi gold" id="kpi-rp">65 RP</div>
+            <p id="kpi-rank-note">Posição atual na tabela: #4</p>
+          </div>
+          <div class="card">
+            <h3>Tópicos na Comunidade</h3>
+            <div class="kpi cyan" id="kpi-bugs">0</div>
+            <p>Interage com votos (+1), comentários e validação de correções.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Regras de Pontuação (RP)</h3>
+            <p>
+              • <strong>Reportar bug ou correção:</strong> +20 RP<br/>
+              • <strong>Votar (+1) num reporte:</strong> +5 RP<br/>
+              • <strong>Comentar num reporte:</strong> +5 RP<br/>
+              • <strong>Marcar como corrigido:</strong> +35 RP
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Como Funciona a Plataforma</h3>
+            <p style="margin-bottom:10px;">
+              Consulta a <strong>Wiki &amp; Arsenal</strong> (com destaque para <em>Critical Strike / Ops</em>), ajuda a detetar e corrigir falhas em <strong>Comunidade &amp; Bugs</strong>, acompanha a <strong>Tabela de Classificação</strong> e verifica que os <strong>Dados Privilegiados</strong> estão bloqueados para acesso futuro.
+            </p>
+            <button class="btn small" onclick="switchView('wiki')">Explorar Wiki &amp; Arsenal</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2) WIKI & ARSENAL -->
+      <section id="view-wiki" class="hidden">
+        <div class="topbar">
+          <div>
+            <h2>Wiki &amp; Arsenal de Jogos</h2>
+            <p>Níveis máximos de conta, passe, patentes e maestria, Tier List, barras de atributos e histórico de patches.</p>
+          </div>
+          <button class="btn small" onclick="switchView('bugs')">Sugerir Correção na Wiki (+20 RP)</button>
+        </div>
+
+        <div class="tabs" id="game-tabs"></div>
+        <div id="game-summary" class="card" style="margin-bottom:18px;"></div>
+        <div id="weapon-grid" class="grid-2"></div>
+      </section>
+
+      <!-- 3) COMUNIDADE & BUGS -->
+      <section id="view-bugs" class="hidden">
+        <div class="topbar">
+          <div>
+            <h2>Comunidade &amp; Bugs</h2>
+            <p>Reporta bugs ou correções (+20 RP), vota +1 (+5 RP), comenta (+5 RP) e marca como corrigido (+35 RP).</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <h3>Novo Reporte de Bug ou Correção (+20 RP)</h3>
+          <div class="form-grid">
+            <input id="bug-title" type="text" placeholder="Título do bug ou correção..." />
+            <select id="bug-game">
+              <option value="Critical Strike / Ops">Critical Strike / Ops</option>
+              <option value="Valorant">Valorant</option>
+              <option value="CS2">CS2</option>
+              <option value="Fortnite">Fortnite</option>
+              <option value="EA FC 26">EA FC 26</option>
+              <option value="GameForge Hub">GameForge Hub</option>
+            </select>
+            <select id="bug-type">
+              <option value="Bug de Jogo">Bug de Jogo</option>
+              <option value="Correção Wiki">Correção Wiki</option>
+              <option value="Falha na App">Falha na App</option>
+            </select>
+          </div>
+          <textarea id="bug-desc" placeholder="Descreve o erro, o contexto ou a informação a corrigir..."></textarea>
+          <div style="margin-top:10px;">
+            <button class="btn" onclick="addBugReport()">Publicar Reporte (+20 RP)</button>
+          </div>
+        </div>
+
+        <div id="bugs-list" class="grid-2"></div>
+      </section>
+
+      <!-- 4) TABELA DE CLASSIFICAÇÃO -->
+      <section id="view-leaderboard" class="hidden">
+        <div class="topbar">
+          <div>
+            <h2>Tabela de Classificação</h2>
+            <p>Posições ordenadas por Pontos de Reputação (RP). Os dados privilegiados só podem ser acedidos futuramente.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Posição</th>
+                  <th>Jogador</th>
+                  <th>Função</th>
+                  <th>RP</th>
+                  <th>Dados Privilegiados</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5) DADOS PRIVILEGIADOS (BLOQUEADOS PARA ACESSO FUTURO) -->
+      <section id="view-vault" class="hidden">
+        <div class="topbar">
+          <div>
+            <h2>Dados Privilegiados</h2>
+            <p>Bloqueados nesta fase — só poderão ser acedidos futuramente.</p>
+          </div>
+          <span class="pill locked">BLOQUEADO • ACESSO FUTURO</span>
+        </div>
+
+        <div class="lock-banner">
+          <h3>Acesso Indisponível de Momento</h3>
+          <p id="vault-lock-text" style="margin-top:6px;">
+            Os dados privilegiados só podem ser acedidos futuramente.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill locked">FUTURO</span>
+            <h3>Análises Avançadas de Armas &amp; Meta</h3>
+            <p>Conteúdo reservado para disponibilização futura.</p>
+          </div>
+          <div class="card">
+            <span class="pill locked">FUTURO</span>
+            <h3>Notas de Atualização &amp; Dicas Reservadas</h3>
+            <p>Acesso futuro apenas — indisponível agora.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6) SIMULAÇÃO INFORMATIVA DE PASSE SIMBÓLICO (€1,50 / €3,00) -->
+      <section id="view-pass" class="hidden">
+        <div class="topbar">
+          <div>
+            <h2>Simulação Informativa de Passe Simbólico (€1,50 / €3,00)</h2>
+            <p>Comparação ilustrativa para o futuro. Hoje a plataforma está em teste gratuito (€0,00).</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill">OPÇÃO INFORMATIVA</span>
+            <h3>Passe Simbólico — €1,50</h3>
+            <p style="margin-bottom:12px;">
+              Entrada baixa para facilitar a adesão, mas taxas fixas por transação têm maior peso proporcional e exigem mais volume.
+            </p>
+            <button class="btn secondary small" onclick="simulatePass('€1,50')">Simular €1,50</button>
+          </div>
+
+          <div class="card">
+            <span class="pill tier-s">OPÇÃO INFORMATIVA</span>
+            <h3>Passe Simbólico — €3,00</h3>
+            <p style="margin-bottom:12px;">
+              Mantém o preço simbólico e reduz o peso relativo de taxas fixas por venda em comparação com €1,50.
+            </p>
+            <button class="btn small" onclick="simulatePass('€3,00')">Simular €3,00</button>
+          </div>
+        </div>
+
+        <div id="pass-sim-box" class="card hidden" style="margin-top:16px;"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    /* =======================================================================
+       CONFIGURAÇÃO, ESTADO E DADOS DA APLICAÇÃO
+       ======================================================================= */
+    const STORAGE_KEY = "gameforge_hub_pt_v1";
+    const PRIVILEGED_DATA_AVAILABLE = false; // Reservado exclusivamente para acesso futuro
+
+    const GAMES_CATALOG = {
+      "Critical Strike / Ops": {
+        maxAccount: "Nível 1000+ (Prestígio de Conta)",
+        maxPass: "Critical Pass — 100 Tiers",
+        maxRank: "Patentes Competitivas (Ferro -> Elite Ops)",
+        maxWeaponLevel: "Maestria de Arma — Nível 10",
+        overview: "Destaque principal da Wiki: níveis máximos, Tier List de armas, barras de atributos e histórico de patches em Critical Strike / Ops.",
+        weapons: [
+          {
+            name: "AK-47",
+            tier: "S",
+            category: "Rifle de Assalto",
+            damage: 89,
+            fireRate: 73,
+            accuracy: 69,
+            mobility: 75,
+            history: [
+              "Patch v1.42: Ajuste ligeiro no recuo vertical após os primeiros tiros.",
+              "Patch v1.38: Consistência de dano em distâncias médias e longas revista.",
+              "Patch v1.31: Tempo de recarga e troca de arma otimizados."
+            ]
+          },
+          {
+            name: "URatio",
+            tier: "S",
+            category: "Rifle de Precisão / Sniper",
+            damage: 98,
+            fireRate: 36,
+            accuracy: 96,
+            mobility: 58,
+            history: [
+              "Patch v1.42: Estabilidade da mira após movimento refinada.",
+              "Patch v1.35: Elevado poder de impacto em disparos bem colocados."
+            ]
+          },
+          {
+            name: "SG551",
+            tier: "A",
+            category: "Rifle Tático",
+            damage: 82,
+            fireRate: 80,
+            accuracy: 79,
+            mobility: 76,
+            history: [
+              "Patch v1.40: Dispersão em rajadas curtas e médias ajustada.",
+              "Patch v1.29: Cadência equilibrada para duelos táticos."
+            ]
+          },
+          {
+            name: "Vector",
+            tier: "A",
+            category: "Submetralhadora (SMG)",
+            damage: 67,
+            fireRate: 95,
+            accuracy: 72,
+            mobility: 92,
+            history: [
+              "Patch v1.41: Forte desempenho a curta distância; queda maior a longa distância.",
+              "Patch v1.33: Mobilidade e agilidade de movimento melhoradas."
+            ]
+          }
+        ]
+      },
+      "Valorant": {
+        maxAccount: "Nível de Conta Progressivo",
+        maxPass: "Passe de Batalha — 50 Níveis",
+        maxRank: "Ferro -> Radiante",
+        maxWeaponLevel: "Níveis de Skin / Efeitos — até Nível 5",
+        overview: "Níveis de progressão, patentes competitivas e armas principais de Valorant.",
+        weapons: [
+          {
+            name: "Vandal",
+            tier: "S",
+            category: "Rifle",
+            damage: 90,
+            fireRate: 74,
+            accuracy: 75,
+            mobility: 78,
+            history: ["Atualização de equilíbrio: Dano constante sem queda por distância."]
+          },
+          {
+            name: "Phantom",
+            tier: "S",
+            category: "Rifle",
+            damage: 84,
+            fireRate: 84,
+            accuracy: 82,
+            mobility: 80,
+            history: ["Atualização de equilíbrio: Cadência elevada e arma silenciada."]
+          }
+        ]
+      },
+      "CS2": {
+        maxAccount: "Nível de Perfil / Medalha de Serviço",
+        maxPass: "Passe / Conteúdo Sazonal",
+        maxRank: "Prata -> Global / Premier",
+        maxWeaponLevel: "Contador StatTrak™ de Abates",
+        overview: "Progressão, patentes e armas clássicas de Counter-Strike 2.",
+        weapons: [
+          {
+            name: "AK-47",
+            tier: "S",
+            category: "Rifle",
+            damage: 92,
+            fireRate: 75,
+            accuracy: 72,
+            mobility: 77,
+            history: ["CS2: Padrão de recuo clássico e eliminação com 1 tiro na cabeça."]
+          },
+          {
+            name: "AWP",
+            tier: "S",
+            category: "Sniper",
+            damage: 100,
+            fireRate: 32,
+            accuracy: 98,
+            mobility: 55,
+            history: ["CS2: Carregador de 5 balas e alto impacto à distância."]
+          }
+        ]
+      },
+      "Fortnite": {
+        maxAccount: "Nível de Conta Geral",
+        maxPass: "Passe de Batalha — 100+ Níveis",
+        maxRank: "Bronze -> Irreal (Unreal)",
+        maxWeaponLevel: "Raridade Comum -> Mítica / Exótica",
+        overview: "Níveis de temporada, patentes competitivas e raridades de armas em Fortnite.",
+        weapons: [
+          {
+            name: "Rifle de Assalto Striker",
+            tier: "A",
+            category: "Rifle",
+            damage: 78,
+            fireRate: 76,
+            accuracy: 79,
+            mobility: 82,
+            history: ["Temporada atual: Ajustes de recuo e precisão em mira."]
+          }
+        ]
+      },
+      "EA FC 26": {
+        maxAccount: "Nível de Temporada / Divisões",
+        maxPass: "Passe da Temporada",
+        maxRank: "Divisão 10 -> Divisão Elite",
+        maxWeaponLevel: "OVR até 99 (Evoluções / Especiais)",
+        overview: "Divisões competitivas, passes e evolução de atributos em EA FC 26.",
+        weapons: [
+          {
+            name: "Estilo de Jogo Tiki-Taka / Remate Potente",
+            tier: "S",
+            category: "Mecânica / PlayStyle",
+            damage: 88,
+            fireRate: 80,
+            accuracy: 86,
+            mobility: 84,
+            history: ["Atualização de jogabilidade: Ajustes em trocas rápidas e finalização."]
+          }
+        ]
+      }
+    };
+
+    const INITIAL_STATE = {
+      activeView: "overview",
+      selectedGame: "Critical Strike / Ops",
+      expandedPatches: {},
+      userRp: 65,
+      bugs: [
+        {
+          id: 1,
+          title: "Dispersão inicial após troca rápida de arma",
+          game: "Critical Strike / Ops",
+          type: "Bug de Jogo",
+          desc: "Ao alternar depressa para o rifle após correr, o primeiro disparo pode falhar o ponto central.",
+          votes: 6,
+          fixed: false,
+          comments: ["Confirmo que acontece mais em duelos rápidos."]
+        },
+        {
+          id: 2,
+          title: "Validar teto de maestria das armas na Wiki",
+          game: "Critical Strike / Ops",
+          type: "Correção Wiki",
+          desc: "Confirmar que a maestria máxima de arma permanece no Nível 10.",
+          votes: 4,
+          fixed: true,
+          comments: ["Revisto e marcado como corrigido."]
+        }
+      ]
+    };
+
+    function cloneInitialState() {
+      return JSON.parse(JSON.stringify(INITIAL_STATE));
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return cloneInitialState();
+        return { ...cloneInitialState(), ...JSON.parse(saved) };
+      } catch (err) {
+        console.error("Erro ao carregar estado:", err);
+        return cloneInitialState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error("Erro ao guardar estado:", err);
+      }
+    }
+
+    function showFeedback(msg) {
+      const box = document.getElementById("feedback-box");
+      const text = document.getElementById("feedback-text");
+      text.textContent = msg;
+      box.classList.remove("hidden");
+    }
+
+    function hideFeedback() {
+      document.getElementById("feedback-box").classList.add("hidden");
+    }
+
+    function resetState() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {
+        console.error("Erro ao limpar localStorage:", err);
+      }
+      state = cloneInitialState();
+      renderAll();
+      showFeedback("Dados de teste repostos para o estado inicial.");
+    }
+
+    /* =======================================================================
+       NAVEGAÇÃO E AÇÕES DE PONTUAÇÃO (RP)
+       ======================================================================= */
+    function switchView(viewName) {
+      state.activeView = viewName;
+      saveState();
+      renderAll();
+    }
+
+    function selectGame(gameName) {
+      state.selectedGame = gameName;
+      saveState();
+      renderWiki();
+    }
+
+    function togglePatch(patchKey) {
+      state.expandedPatches[patchKey] = !state.expandedPatches[patchKey];
+      saveState();
+      renderWiki();
+    }
+
+    function addBugReport() {
+      const titleInput = document.getElementById("bug-title");
+      const gameSelect = document.getElementById("bug-game");
+      const typeSelect = document.getElementById("bug-type");
+      const descInput = document.getElementById("bug-desc");
+
+      const title = titleInput.value.trim();
+      const desc = descInput.value.trim();
+
+      if (!title || !desc) {
+        showFeedback("Preenche o título e a descrição antes de publicar o reporte.");
+        return;
+      }
+
+      state.bugs.unshift({
+        id: Date.now(),
+        title,
+        game: gameSelect.value,
+        type: typeSelect.value,
+        desc,
+        votes: 1,
+        fixed: false,
+        comments: []
+      });
+
+      state.userRp += 20;
+      titleInput.value = "";
+      descInput.value = "";
+      saveState();
+      renderAll();
+      showFeedback("Reporte publicado! Ganhaste +20 RP.");
+    }
+
+    function voteBug(id) {
+      const bug = state.bugs.find((item) => item.id === id);
+      if (!bug) return;
+      bug.votes += 1;
+      state.userRp += 5;
+      saveState();
+      renderAll();
+      showFeedback("Voto +1 registado! Ganhaste +5 RP.");
+    }
+
+    function addBugComment(id) {
+      const input = document.getElementById(`comment-input-${id}`);
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) {
+        showFeedback("Escreve um comentário antes de enviar.");
+        return;
+      }
+
+      const bug = state.bugs.find((item) => item.id === id);
+      if (!bug) return;
+      bug.comments.push(text);
+      state.userRp += 5;
+      input.value = "";
+      saveState();
+      renderAll();
+      showFeedback("Comentário adicionado! Ganhaste +5 RP.");
+    }
+
+    function markBugFixed(id) {
+      const bug = state.bugs.find((item) => item.id === id);
+      if (!bug || bug.fixed) return;
+      bug.fixed = true;
+      state.userRp += 35;
+      saveState();
+      renderAll();
+      showFeedback("Reporte marcado como corrigido! Ganhaste +35 RP.");
+    }
+
+    function simulatePass(priceLabel) {
+      const box = document.getElementById("pass-sim-box");
+      box.classList.remove("hidden");
+      if (priceLabel === "€1,50") {
+        box.innerHTML = `
+          <h3>Simulação Informativa — Passe Simbólico de €1,50</h3>
+          <p>
+            Valor simbólico reduzido para facilitar a entrada de novos utilizadores. Como taxas fixas por transação representam uma percentagem maior num valor baixo, compensa sobretudo com maior volume de adesões.
+          </p>
+        `;
+      } else {
+        box.innerHTML = `
+          <h3>Simulação Informativa — Passe Simbólico de €3,00</h3>
+          <p>
+            Valor simbólico moderado que mantém uma entrada acessível e reduz o peso relativo de eventuais taxas fixas por transação face a €1,50.
+          </p>
+        `;
+      }
+    }
+
+    /* =======================================================================
+       RENDERIZAÇÃO DA INTERFACE
+       ======================================================================= */
+    function getLeaderboard() {
+      const players = [
+        { name: "RafaOps", role: "Analista de Armas", rp: 180, isUser: false },
+        { name: "NunoVortex", role: "Caçador de Bugs", rp: 145, isUser: false },
+        { name: "KiraStrike", role: "Curadora Wiki", rp: 110, isUser: false },
+        { name: "Tu (Jogador)", role: "Membro", rp: state.userRp, isUser: true },
+        { name: "TiagoAim", role: "Contribuidor", rp: 45, isUser: false }
+      ];
+      return players.sort((a, b) => b.rp - a.rp);
+    }
+
+    function getUserRank() {
+      const board = getLeaderboard();
+      const idx = board.findIndex((p) => p.isUser);
+      return idx >= 0 ? idx + 1 : board.length;
+    }
+
+    function renderSidebar() {
+      const rank = getUserRank();
+      document.getElementById("aside-rp").textContent = `${state.userRp} RP`;
+      document.getElementById("aside-rank").textContent = `Posição: #${rank} • Sem levantamentos`;
+      document.getElementById("nav-bug-count").textContent = String(state.bugs.length);
+    }
+
+    function renderOverview() {
+      const rank = getUserRank();
+      document.getElementById("kpi-rp").textContent = `${state.userRp} RP`;
+      document.getElementById("kpi-rank-note").textContent = `Posição atual na tabela: #${rank}`;
+      document.getElementById("kpi-bugs").textContent = String(state.bugs.length);
+    }
+
+    function renderStatBar(label, value) {
+      const safeVal = Math.max(0, Math.min(100, Number(value) || 0));
+      return `
+        <div class="stat-row">
+          <div class="stat-head"><span>${label}</span><span>${safeVal}/100</span></div>
+          <div class="bar"><span style="width:${safeVal}%;"></span></div>
+        </div>
+      `;
+    }
+
+    function renderWiki() {
+      const tabsEl = document.getElementById("game-tabs");
+      const summaryEl = document.getElementById("game-summary");
+      const gridEl = document.getElementById("weapon-grid");
+
+      const games = Object.keys(GAMES_CATALOG);
+      if (!GAMES_CATALOG[state.selectedGame]) {
+        state.selectedGame = games[0];
+      }
+
+      tabsEl.innerHTML = games
+        .map((gameName) => {
+          const active = gameName === state.selectedGame ? "active" : "";
+          return `<button class="tab-btn ${active}" onclick="selectGame('${escapeJs(gameName)}')">${escapeHtml(gameName)}</button>`;
+        })
+        .join("");
+
+      const game = GAMES_CATALOG[state.selectedGame];
+      summaryEl.innerHTML = `
+        <h3>${escapeHtml(state.selectedGame)} — Níveis Máximos &amp; Progressão</h3>
+        <p style="margin-bottom:12px;">${escapeHtml(game.overview)}</p>
+        <div class="grid-2" style="gap:10px;">
+          <div class="info-box"><strong>Nível Máximo de Conta:</strong> ${escapeHtml(game.maxAccount)}</div>
+          <div class="info-box"><strong>Passe / Temporada:</strong> ${escapeHtml(game.maxPass)}</div>
+          <div class="info-box"><strong>Patentes / Ranks:</strong> ${escapeHtml(game.maxRank)}</div>
+          <div class="info-box"><strong>Maestria / Nível de Arma:</strong> ${escapeHtml(game.maxWeaponLevel)}</div>
+        </div>
+      `;
+
+      gridEl.innerHTML = game.weapons
+        .map((w, idx) => {
+          const patchKey = `${state.selectedGame}__${idx}`;
+          const isOpen = !!state.expandedPatches[patchKey];
+          const tierClass = w.tier === "S" ? "tier-s" : "tier-a";
+          return `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <h3>${escapeHtml(w.name)}</h3>
+                <span class="pill ${tierClass}">Tier ${escapeHtml(w.tier)}</span>
+              </div>
+              <p style="margin-bottom:8px;">${escapeHtml(w.category)}</p>
+              ${renderStatBar("Dano", w.damage)}
+              ${renderStatBar("Cadência", w.fireRate)}
+              ${renderStatBar("Precisão", w.accuracy)}
+              ${renderStatBar("Mobilidade", w.mobility)}
+              <div style="margin-top:12px;">
+                <button class="btn secondary small" onclick="togglePatch('${escapeJs(patchKey)}')">
+                  ${isOpen ? "Ocultar Histórico & Patches" : "Histórico & Patches"}
+                </button>
+              </div>
+              ${
+                isOpen
+                  ? `<div class="patch-box">${w.history.map((h) => `• ${escapeHtml(h)}`).join("<br/>")}</div>`
+                  : ""
+              }
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderBugs() {
+      const listEl = document.getElementById("bugs-list");
+      if (state.bugs.length === 0) {
+        listEl.innerHTML = `<div class="card"><p>Ainda não existem reportes. Cria o primeiro acima (+20 RP).</p></div>`;
+        return;
+      }
+
+      listEl.innerHTML = state.bugs
+        .map((bug) => {
+          const statusClass = bug.fixed ? "fixed" : "open";
+          const statusText = bug.fixed ? "Corrigido" : "Aberto";
+          return `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                <div>
+                  <span class="pill">${escapeHtml(bug.game)}</span>
+                  <span class="pill">${escapeHtml(bug.type)}</span>
+                  <span class="pill ${statusClass}">${statusText}</span>
+                </div>
+                <span style="font-size:12px;color:var(--gold);font-weight:800;">+1 (${bug.votes})</span>
+              </div>
+              <h3 style="margin-top:8px;">${escapeHtml(bug.title)}</h3>
+              <p style="margin-bottom:12px;">${escapeHtml(bug.desc)}</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn secondary small" onclick="voteBug(${bug.id})">Votar +1 (+5 RP)</button>
+                ${
+                  !bug.fixed
+                    ? `<button class="btn success small" onclick="markBugFixed(${bug.id})">Marcar Corrigido (+35 RP)</button>`
+                    : ""
+                }
+              </div>
+              <div class="comment-list">
+                ${
+                  bug.comments.length
+                    ? bug.comments.map((c) => `<div class="comment-item">${escapeHtml(c)}</div>`).join("")
+                    : `<div class="comment-item" style="color:var(--muted);">Sem comentários ainda.</div>`
+                }
+                <div style="display:flex;gap:8px;margin-top:4px;">
+                  <input id="comment-input-${bug.id}" type="text" placeholder="Escrever comentário (+5 RP)..." />
+                  <button class="btn small" onclick="addBugComment(${bug.id})">Comentar</button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById("leaderboard-body");
+      const board = getLeaderboard();
+      tbody.innerHTML = board
+        .map((row, index) => {
+          const pos = index + 1;
+          const highlight = row.isUser ? "background:rgba(6,182,212,0.09);" : "";
+          return `
+            <tr style="${highlight}">
+              <td><strong>#${pos}</strong></td>
+              <td>${escapeHtml(row.name)}</td>
+              <td>${escapeHtml(row.role)}</td>
+              <td><strong style="color:var(--gold);">${row.rp} RP</strong></td>
+              <td><span class="pill locked">Acesso Futuro</span></td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function renderVault() {
+      const rank = getUserRank();
+      const lockText = document.getElementById("vault-lock-text");
+      if (PRIVILEGED_DATA_AVAILABLE === true) {
+        lockText.textContent = "Dados privilegiados ativados.";
+      } else {
+        lockText.textContent =
+          `A tua pontuação atual é ${state.userRp} RP (posição #${rank}). Os dados privilegiados estão bloqueados e só poderão ser acedidos futuramente.`;
+      }
+    }
+
+    function renderAll() {
+      document.querySelectorAll("main > section").forEach((sec) => {
+        sec.classList.toggle("hidden", sec.id !== `view-${state.activeView}`);
+      });
+      document.querySelectorAll("aside .nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === state.activeView);
+      });
+      renderSidebar();
+      renderOverview();
+      renderWiki();
+      renderBugs();
+      renderLeaderboard();
+      renderVault();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeJs(str) {
+      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    window.addEventListener("DOMContentLoaded", renderAll);
+  </script>
+</body>
+</html>
