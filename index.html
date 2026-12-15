@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameForge Hub</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --panel-2: #1f2630;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #2f81f7;
+      --accent-2: #238636;
+      --warn: #d29922;
+      --danger: #f85149;
+      --border: #30363d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand h1 { font-size: 1.35rem; }
+    .brand p { color: var(--muted); font-size: 0.9rem; }
+
+    .user-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .pill.pass {
+      border-color: var(--warn);
+      color: #f2cc60;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 16px;
+      padding-bottom: 4px;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    button:hover { border-color: var(--accent); }
+    button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.success { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
+    button.danger { background: transparent; border-color: var(--danger); color: #ff7b72; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 { font-size: 1.1rem; margin-bottom: 10px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+
+    textarea { min-height: 85px; resize: vertical; }
+
+    .item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .meta { color: var(--muted); font-size: 0.82rem; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .hidden { display: none; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>GameForge Hub</h1>
+        <p>Comunidade gratuita • Wiki, Bugs, RP e Symbolic Pass local</p>
+      </div>
+      <div class="user-box">
+        <span class="pill" id="rpDisplay">RP: 0</span>
+        <span class="pill" id="passDisplay">Pass: Standard</span>
+        <button id="resetDemoBtn" class="danger" type="button">Repor dados</button>
+      </div>
+    </header>
+
+    <nav>
+      <button class="nav-btn active" data-tab="wiki" type="button">Wiki</button>
+      <button class="nav-btn" data-tab="bugs" type="button">Bug Tracker</button>
+      <button class="nav-btn" data-tab="ranking" type="button">Ranking RP</button>
+      <button class="nav-btn" data-tab="pass" type="button">Symbolic Pass</button>
+    </nav>
+
+    <!-- WIKI -->
+    <section id="tab-wiki" class="tab-panel">
+      <div class="card">
+        <h2>Nova entrada na Wiki (+15 RP)</h2>
+        <form id="wikiForm">
+          <input type="text" id="wikiTitle" placeholder="Título do guia ou mecânica" required />
+          <input type="text" id="wikiCategory" placeholder="Categoria (ex.: Combate, Crafting, Dicas)" required />
+          <textarea id="wikiContent" placeholder="Escreve a explicação para a comunidade..." required></textarea>
+          <button type="submit" class="success">Publicar na Wiki</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Guias da Comunidade</h2>
+        <div id="wikiList"></div>
+      </div>
+    </section>
+
+    <!-- BUG TRACKER -->
+    <section id="tab-bugs" class="tab-panel hidden">
+      <div class="card">
+        <h2>Reportar Bug (+20 RP)</h2>
+        <form id="bugForm">
+          <input type="text" id="bugTitle" placeholder="Resumo curto do bug" required />
+          <select id="bugSeverity">
+            <option value="Baixa">Severidade: Baixa</option>
+            <option value="Média" selected>Severidade: Média</option>
+            <option value="Alta">Severidade: Alta</option>
+          </select>
+          <textarea id="bugSteps" placeholder="Como reproduzir o problema..." required></textarea>
+          <button type="submit" class="success">Submeter Bug</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Bugs Registados</h2>
+        <div id="bugList"></div>
+      </div>
+    </section>
+
+    <!-- RANKING RP -->
+    <section id="tab-ranking" class="tab-panel hidden">
+      <div class="card">
+        <h2>Ranking RP</h2>
+        <p class="meta" style="margin-bottom: 12px;">Ganha RP ao publicar guias, reportar bugs ou validar correções.</p>
+        <div id="rankingList"></div>
+      </div>
+    </section>
+
+    <!-- SYMBOLIC PASS -->
+    <section id="tab-pass" class="tab-panel hidden">
+      <div class="card">
+        <h2>Symbolic Pass (Simulado / Sem Dinheiro Real)</h2>
+        <p class="meta" style="margin-bottom: 12px;">
+          Emblema comunitário simbólico guardado apenas no teu navegador (`localStorage`). Não envolve pagamentos reais.
+        </p>
+        <div class="grid">
+          <div class="item">
+            <div class="item-top">
+              <strong>Membro Base</strong>
+              <span class="badge">Gratuito</span>
+            </div>
+            <p class="meta">Acesso à Wiki, Bug Tracker e ganho padrão de RP.</p>
+          </div>
+          <div class="item">
+            <div class="item-top">
+              <strong>Forge Symbolic Pass</strong>
+              <span class="badge">Requer 50 RP</span>
+            </div>
+            <p class="meta">Ativa o emblema simbólico de apoiante da comunidade no teu perfil local.</p>
+            <div class="actions">
+              <button id="claimPassBtn" class="success" type="button">Ativar Symbolic Pass</button>
+            </div>
+          </div>
+        </div>
+        <p id="passMessage" class="meta" style="margin-top: 10px;"></p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "gameforge_hub_state_v1";
+
+    const defaultState = {
+      playerName: "fts308",
+      rp: 25,
+      hasSymbolicPass: false,
+      wiki: [
+        {
+          id: 1,
+          title: "Como começar sem gastar recursos",
+          category: "Iniciantes",
+          content: "Explora a área inicial, recolhe materiais básicos e testa mecânicas antes de evoluir equipamentos.",
+          author: "fts308"
+        }
+      ],
+      bugs: [
+        {
+          id: 1,
+          title: "Janela de inventário fecha ao rodar o ecrã no telemóvel",
+          severity: "Média",
+          steps: "Abrir o inventário em modo retrato e rodar o dispositivo.",
+          status: "Aberto",
+          author: "fts308"
+        }
+      ],
+      leaderboard: [
+        { name: "fts308", rp: 25 },
+        { name: "ForgeScout", rp: 60 },
+        { name: "PixelTinker", rp: 40 }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      syncPlayerToLeaderboard();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function syncPlayerToLeaderboard() {
+      const existing = state.leaderboard.find(p => p.name === state.playerName);
+      if (existing) {
+        existing.rp = state.rp;
+      } else {
+        state.leaderboard.push({ name: state.playerName, rp: state.rp });
+      }
+    }
+
+    function addRP(points) {
+      state.rp = Math.max(0, state.rp + points);
+    }
+
+    // Navegação por separadores
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-panel").forEach(panel => {
+          panel.classList.toggle("hidden", panel.id !== `tab-${target}`);
+        });
+      });
+    });
+
+    // Wiki
+    document.getElementById("wikiForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const title = document.getElementById("wikiTitle").value.trim();
+      const category = document.getElementById("wikiCategory").value.trim();
+      const content = document.getElementById("wikiContent").value.trim();
+      if (!title || !category || !content) return;
+
+      state.wiki.unshift({
+        id: Date.now(),
+        title,
+        category,
+        content,
+        author: state.playerName
+      });
+      addRP(15);
+      e.target.reset();
+      saveState();
+    });
+
+    // Bugs
+    document.getElementById("bugForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const title = document.getElementById("bugTitle").value.trim();
+      const severity = document.getElementById("bugSeverity").value;
+      const steps = document.getElementById("bugSteps").value.trim();
+      if (!title || !steps) return;
+
+      state.bugs.unshift({
+        id: Date.now(),
+        title,
+        severity,
+        steps,
+        status: "Aberto",
+        author: state.playerName
+      });
+      addRP(20);
+      e.target.reset();
+      saveState();
+    });
+
+    function toggleBugStatus(id) {
+      const bug = state.bugs.find(b => b.id === id);
+      if (!bug) return;
+      const isResolving = bug.status !== "Resolvido";
+      bug.status = isResolving ? "Resolvido" : "Aberto";
+      if (isResolving) addRP(10);
+      saveState();
+    }
+
+    // Symbolic Pass
+    document.getElementById("claimPassBtn").addEventListener("click", () => {
+      const msg = document.getElementById("passMessage");
+      if (state.hasSymbolicPass) {
+        msg.textContent = "O teu Symbolic Pass já está ativo neste navegador.";
+        return;
+      }
+      if (state.rp < 50) {
+        msg.textContent = `Precisas de pelo menos 50 RP para ativar (atualmente tens ${state.rp} RP).`;
+        return;
+      }
+      state.hasSymbolicPass = true;
+      msg.textContent = "Symbolic Pass ativado com sucesso!";
+      saveState();
+    });
+
+    // Repor dados
+    document.getElementById("resetDemoBtn").addEventListener("click", () => {
+      state = structuredClone(defaultState);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      document.getElementById("passMessage").textContent = "";
+      renderAll();
+    });
+
+    function escapeHTML(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function renderAll() {
+      document.getElementById("rpDisplay").textContent = `RP: ${state.rp}`;
+      const passEl = document.getElementById("passDisplay");
+      passEl.textContent = state.hasSymbolicPass ? "Pass: Symbolic Ativo" : "Pass: Standard";
+      passEl.classList.toggle("pass", state.hasSymbolicPass);
+
+      const wikiList = document.getElementById("wikiList");
+      wikiList.innerHTML = state.wiki.map(w => `
+        <div class="item">
+          <div class="item-top">
+            <strong>${escapeHTML(w.title)}</strong>
+            <span class="badge">${escapeHTML(w.category)}</span>
+          </div>
+          <p>${escapeHTML(w.content)}</p>
+          <p class="meta" style="margin-top:6px;">Por ${escapeHTML(w.author)}</p>
+        </div>
+      `).join("");
+
+      const bugList = document.getElementById("bugList");
+      bugList.innerHTML = state.bugs.map(b => `
+        <div class="item">
+          <div class="item-top">
+            <strong>${escapeHTML(b.title)}</strong>
+            <span class="badge">${escapeHTML(b.severity)} • ${escapeHTML(b.status)}</span>
+          </div>
+          <p>${escapeHTML(b.steps)}</p>
+          <p class="meta" style="margin-top:6px;">Reportado por ${escapeHTML(b.author)}</p>
+          <div class="actions">
+            <button type="button" onclick="toggleBugStatus(${b.id})">
+              ${b.status === "Resolvido" ? "Reabrir" : "Marcar Resolvido (+10 RP)"}
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      const sorted = [...state.leaderboard].sort((a, b) => b.rp - a.rp);
+      const rankingList = document.getElementById("rankingList");
+      rankingList.innerHTML = sorted.map((p, idx) => `
+        <div class="item">
+          <div class="item-top">
+            <strong>#${idx + 1} ${escapeHTML(p.name)}</strong>
+            <span class="badge">${p.rp} RP</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
